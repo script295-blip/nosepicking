@@ -1,0 +1,59 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  overflow: hidden;
+}
+
+body {
+  display: grid;
+  place-items: center;
+}
+
+.stage {
+  width: 100vw;
+  height: 100vh;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.frame {
+  position: relative;
+  width: min(100vw, calc(100vh * 1402 / 1122));
+  height: min(100vh, calc(100vw * 1122 / 1402));
+}
+
+.stage-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.finger-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: url("./assets/source-photo.png");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-position: center;
+  clip-path: polygon(0% 100%, 0% 63%, 9% 49%, 20% 35%, 28% 28%, 36% 27%, 43% 35%, 39% 48%, 27% 74%, 21% 100%);
+  transform-origin: 34% 29%;
+  transition: transform 220ms cubic-bezier(0.22, 0.7, 0.15, 1);
+  will-change: transform;
+  pointer-events: none;
+}
+
+.stage.is-pressed .finger-overlay {
+  transform: translate(4.4%, -4.2%) scale(0.988);
+}
